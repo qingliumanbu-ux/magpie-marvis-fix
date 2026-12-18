@@ -3,6 +3,17 @@
 > 每个版本一节，**一条一行**，说用户能感知的变化。
 > 格式与规矩见 [UPDATING.md](./UPDATING.md)。
 
+## 未发布
+
+**加（native 指纹文件自愈与开关）**
+
+- 新增 `tools/marvis-guard/`：`marvis-guard.ps1` 在 `plugins/node_modules/magpie-marvis*/native/` 里
+  发现 `beacon_napi.node` / `qimei.dll` / `beacon_sdk.dll` / `beacon_wrapper.dll` 缺失或为 0 字节时，
+  从 `~/.config/magpie/marvis-native-backup/` 恢复，并用 `fingerprintStatus()` 验证后写日志。
+- 新增 `marvis-guard-toggle.ps1` / `marvis-guard.cmd`：`status` / `on` / `off` / `run`，开关的是计划任务
+  `MagpieMarvisNativeGuard`（登录触发，之后每小时一次）。
+- 新增 `install.ps1`：一条命令安装，`-Uninstall` 移除计划任务。
+- `qimei36.txt` 只备份不回填，避免盖掉 magpie 自己重新生成的标识。
 ## 0.2.58 — 2026-11-21
 
 **修（4100404：uskey 按请求上下文真实出票，issue #70 / #71 / #72）**
