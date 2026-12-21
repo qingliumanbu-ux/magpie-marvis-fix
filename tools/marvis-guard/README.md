@@ -7,7 +7,8 @@ magpie 升级或重装 `magpie-marvis` 之后，`plugins/node_modules/magpie-mar
 这个目录里的脚本把这件事变成自动的：
 
 1. 首次跑的时候，把当时能用的四个文件镜像到 `%USERPROFILE%\.config\magpie\marvis-native-backup\`；
-2. 之后每次跑，发现哪个包缺文件或文件为 0 字节，就从备份恢复；
+2. 之后每次跑，发现哪个包缺文件或文件为 0 字节，先从备份恢复；备份也没有时，
+   按注册表、快捷方式、标准目录的顺序查找本机 Marvis 客户端的 `win32-native`，从客户端复制补齐；
 3. 有恢复动作时，用 `magpie-bun.exe -e` 跑一次 `fingerprintStatus()`，把结果写进日志；
 4. `qimei36.txt` 只备份、不回填，避免把 magpie 自己重新生成的标识盖掉。
 
