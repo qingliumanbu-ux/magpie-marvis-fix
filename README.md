@@ -103,11 +103,15 @@ native/
 └── beacon_wrapper.dll
 ```
 
-也可以直接在 Windows 上运行（会搜索常见安装目录并复制）：
+也可以直接在 Windows 上运行（会读取注册表/快捷方式定位 Marvis，并复制）：
 
 ```bat
 node tools\extract-native.mjs
+node tools\extract-native.mjs "D:\path\to\Marvis"
 ```
+
+安装位置无法自动识别时，传入 Marvis 安装根目录或 `win32-native` 目录即可；
+也可以设置环境变量 `MARVIS_HOME`。
 
 可选：把真实 qimei36 写进 `native/qimei36.txt`，或设置环境变量 `MARVIS_QIMEI36`；
 插件也会自动扫描 `%APPDATA%\Tencent\Marvis` / `%LOCALAPPDATA%\Tencent\Marvis` 里的客户端数据。
